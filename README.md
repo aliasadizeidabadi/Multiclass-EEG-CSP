@@ -1,30 +1,40 @@
-# Multiclass Common Spatial Patterns (CSP) for EEG
+<!-- هدر گرافیکی -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Multiclass%20EEG%20CSP&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Common%20Spatial%20Patterns%20Toolbox%20for%20MATLAB&descAlignY=62&descSize=16" width="100%" />
+</div>
 
-A clean, numerically stable MATLAB implementation of **Common Spatial Patterns (CSP)** for binary and multiclass EEG signal processing and Brain-Computer Interface (BCI) applications.
+<!-- بج‌های رنگی -->
+<div align="center">
+  <img src="https://img.shields.io/badge/MATLAB-R2018b%2B-0076A8?style=for-the-badge&logo=mathworks&logoColor=white" alt="MATLAB" />
+  <img src="https://img.shields.io/badge/Domain-EEG%20%2F%20BCI-38BDF8?style=for-the-badge" alt="EEG BCI" />
+  <img src="https://img.shields.io/badge/Strategy-OvO%20%7C%20OvR-8B5CF6?style=for-the-badge" alt="OvO OvR" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" />
+</div>
 
-## Features
-- **Multiclass Strategies:** Supports both **One-vs-One (OvO)** and **One-vs-Rest (OvR)** decomposition, with automatic handling of binary classification.
-- **Full-Trial & Segmented Modes:** Extracts CSP log-variance features across the entire trial or across non-overlapping temporal segments.
-- **Numerical Stability:** Enforces covariance matrix symmetry, zero-mean channel centering, and diagonal regularization to prevent singular/ill-conditioned whitening matrices.
-- **Zero Data Leakage:** Spatial filters are learned strictly from training trials and applied to test trials.
+<p align="center">
+  <b>A clean, modular, and numerically stable MATLAB implementation of Common Spatial Patterns (CSP) for binary and multiclass EEG signal processing and Brain-Computer Interface (BCI) applications.</b>
+</p>
 
-## Mathematical Overview
-For two classes with mean normalized spatial covariance matrices $C_1$ and $C_2$, the composite covariance matrix is:
-$$C_{\text{total}} = C_1 + C_2 = U_t D_t U_t^\top$$
+---
 
-The whitening transformation matrix $P = D_t^{-1/2} U_t^\top$ equalizes the variances in the space spanned by $U_t$. Applying $P$ to $C_1$ yields $S_1 = P C_1 P^\top = U_1 \Lambda U_1^\top$, and the spatial filter matrix is:
-$$W = U_1^\top P$$
+## ✨ Key Features
 
-Selecting the top $m$ and bottom $m$ rows of $W$ produces $2m$ spatial filters that simultaneously maximize variance for one class while minimizing it for the other. For each projected trial $Z = W_{\text{sel}} E$, the log-variance features are computed as:
-$$f_p = \log\left(\frac{\text{var}(Z_p)}{\sum_{i=1}^{2m} \text{var}(Z_i)}\right)$$
+- 🎯 **Multiclass & Binary Support:** Seamlessly handles binary classification as well as **One-vs-One (OvO)** and **One-vs-Rest (OvR)** multiclass decomposition.
+- ⏱️ **Full-Trial & Segmented Modes:** Extract log-variance features across the entire trial or across non-overlapping temporal windows for time-resolved decoding.
+- 🛡️ **Numerical Stability:** Enforces zero-mean channel centering, covariance symmetry, and diagonal regularization ($\lambda I$) to prevent singular or ill-conditioned whitening matrices on real EEG data.
+- 🔒 **Zero Data Leakage:** Spatial filters are learned strictly from training trials and projected onto unseen test trials.
+- ⚡ **Ready-to-Run Demo:** Includes a self-contained synthetic 4-class EEG script (`demo_csp.m`) for immediate testing.
 
-## Quick Start
-```matlab
-addpath('src');
+---
 
-opts.strategy = 'OvO';   % 'OvO' or 'OvR'
-opts.m = 2;              % Number of filter pairs (2*m features per sub-problem)
-opts.fs = 250;           % Sampling rate (Hz)
-opts.seg_len = 0.5;      % Set to [] for full-trial CSP
+## 🔄 Processing Pipeline
 
-[feat_train, feat_test, CSP_filters] = multiclass_csp(EEG_train, EEG_test, opts);
+```mermaid
+flowchart LR
+    A[Raw EEG Tensor<br/>Times × Channels × Trials] --> B{Segmentation?}
+    B -->|Full Trial| C[Zero-Mean &<br/>Normalized Covariance]
+    B -->|Windowed| C
+    C --> D[Composite Covariance<br/>& Whitening P]
+    D --> E[Eigendecomposition<br/>Spatial Filters W]
+    E --> F[Select Top m &<br/>Bottom m Filters]
+    F --> G[Normalized<br/>Log-Variance Features]
