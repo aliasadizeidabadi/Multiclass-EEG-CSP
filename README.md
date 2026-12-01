@@ -1,6 +1,11 @@
-<!-- هدر گرافیکی -->
+<!-- هدر گرافیکی موج‌دار -->
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Multiclass%20EEG%20CSP&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Common%20Spatial%20Patterns%20Toolbox%20for%20MATLAB&descAlignY=62&descSize=16" width="100%" />
+</div>
+
+<!-- زیرعنوان تایپینگ با فونت Times New Roman -->
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Times+New+Roman&weight=700&size=22&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=750&lines=Numerically+Stable+Multiclass+CSP+for+EEG+%26+BCI;Supports+One-vs-One+(OvO)+and+One-vs-Rest+(OvR);Full-Trial+and+Time-Segmented+Feature+Extraction" alt="Typing SVG" />
 </div>
 
 <!-- بج‌های رنگی -->
